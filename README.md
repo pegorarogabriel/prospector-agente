@@ -37,6 +37,14 @@ Agente que procura oportunidades de **agregamento de caminhão e frete** em post
 
 Python 3.12 · LangGraph + LangChain · Claude (Anthropic) · Apify · Telegram Bot API · PostgreSQL (Supabase) · GitHub Actions
 
+## Ligar ou pausar com um clique
+
+- Execute `rodar.bat` para definir a variável do repositório `PROSPECTOR_ENABLED=true`; os agendamentos de coleta, respostas e agente semanal passam a rodar no GitHub Actions.
+- Execute `desligar.bat` para definir `PROSPECTOR_ENABLED=false`; os agendamentos continuam cadastrados, mas seus jobs são pulados.
+- Os dois scripts precisam do GitHub CLI (`gh`) no PATH e de login com acesso ao repositório (`gh auth login`).
+- Antes de ligar, cadastre os Secrets `DATABASE_URL` (pooler em modo sessão), `APIFY_TOKEN`, `ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SUPABASE_URL` e `SUPABASE_SERVICE_KEY`.
+- No Telegram, crie o bot pelo BotFather, descubra o chat com `uv run prospector telegram chats`, deixe o webhook desativado e valide com `uv run prospector telegram ping`; os demais parâmetros têm padrões em `.env.example`.
+
 ## Rodando localmente
 
 ```bash
